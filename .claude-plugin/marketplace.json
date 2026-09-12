@@ -5,6 +5,6 @@
     "name": "tauri-skills",
     "source": "./",
     "description": "Focused Agent Skills for Tauri 2 application development.",
-    "version": "0.1.0"
+    "version": "0.2.0"
   }]
 }
