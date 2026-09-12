@@ -1,0 +1,19 @@
+# OS and editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Tauri and Rust artifacts
+target/
+src-tauri/target/
+node_modules/
+dist/
+
+# Local tooling
+.venv/
+__pycache__/
+*.swp
+.env
+.env.*
+!.env.example

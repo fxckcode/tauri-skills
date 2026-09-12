@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      # v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Validate skill layout, frontmatter, and local links
+        run: python3 scripts/validate.py
+      - name: Parse plugin metadata
+        run: |
+          python3 -m json.tool .claude-plugin/plugin.json >/dev/null
+          python3 -m json.tool .claude-plugin/marketplace.json >/dev/null
+      - name: Smoke-test local skills installation
+        run: |
+          test_home="$(mktemp -d)"
+          trap 'rm -rf "$test_home"' EXIT
+          HOME="$test_home" npx --yes skills@1.5.26 add "$GITHUB_WORKSPACE" --yes --global
+          test -n "$(find "$test_home" -type f -name SKILL.md -print -quit)"

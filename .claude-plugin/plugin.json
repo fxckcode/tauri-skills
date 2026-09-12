@@ -1,0 +1,9 @@
+{
+  "name": "tauri-skills",
+  "version": "0.1.0",
+  "description": "Focused Agent Skills for building, securing, testing, and shipping Tauri 2 applications. Use when an agent works on a Tauri 2 project.",
+  "author": {"name": "fxckcode", "url": "https://github.com/fxckcode"},
+  "repository": "https://github.com/fxckcode/tauri-skills",
+  "license": "MIT",
+  "keywords": ["tauri", "tauri2", "rust", "desktop", "mobile", "agents", "skills"]
+}

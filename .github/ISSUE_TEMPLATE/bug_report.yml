@@ -1,0 +1,32 @@
+name: Bug report
+description: Report incorrect, unclear, or unsafe skill guidance
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill or file
+      placeholder: skills/tauri-security/SKILL.md
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Tauri and plugin versions
+      placeholder: Tauri CLI, @tauri-apps/api, Rust crate, plugin versions
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Include the official documentation or behavior that demonstrates the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction or proposed correction
+    validations:
+      required: true

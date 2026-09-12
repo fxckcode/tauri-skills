@@ -1,0 +1,10 @@
+{
+  "name": "tauri-skills",
+  "owner": {"name": "fxckcode", "url": "https://github.com/fxckcode"},
+  "plugins": [{
+    "name": "tauri-skills",
+    "source": "./",
+    "description": "Focused Agent Skills for Tauri 2 application development.",
+    "version": "0.1.0"
+  }]
+}
