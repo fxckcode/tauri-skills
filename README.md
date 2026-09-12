@@ -1,6 +1,6 @@
 # Tauri Skills
 
-Focused [Agent Skills](https://agentskills.io/specification) for building secure, maintainable [Tauri 2](https://v2.tauri.app/) applications. The collection is intentionally split by task so agents load only the guidance they need.
+Focused [Agent Skills](https://agentskills.io/specification) for building secure, maintainable [Tauri 2](https://v2.tauri.app/) applications. The collection is intentionally split by task so agents load only the guidance they need. It contains 9 focused skills, with a deeper navigable map of official Tauri 2 documentation in [references/official-docs.md](references/official-docs.md).
 
 ## Skills
 
@@ -14,10 +14,13 @@ Focused [Agent Skills](https://agentskills.io/specification) for building secure
 | [tauri-plugins](skills/tauri-plugins) | Select, configure, or author Tauri 2 plugins |
 | [tauri-testing](skills/tauri-testing) | Test frontend, Rust, IPC, and packaged behavior |
 | [tauri-release](skills/tauri-release) | Build, sign, update, and distribute releases |
+| [tauri-mobile](skills/tauri-mobile) | Develop, test, and distribute Android and iOS targets |
 
 ## Installation
 
 ### npx skills (recommended)
+
+This repository currently exposes 9 installable skills:
 
 ```bash
 npx skills add https://github.com/fxckcode/tauri-skills
@@ -74,7 +77,7 @@ Clone the repository, then copy or symlink `skills/*` into `~/.hermes/skills/` o
 
 ## Principles
 
-- Official Tauri v2 documentation is the source of truth; links are included in every skill.
+- Official Tauri v2 documentation is the source of truth; links are included in every skill and indexed in the deeper [official navigation map](references/official-docs.md).
 - Examples prefer least privilege, explicit configuration, and observable verification.
 - Version-sensitive details are labeled; confirm generated schemas and CLI help against the installed toolchain.
 - Skills contain workflows, not a replacement for the Tauri API reference.

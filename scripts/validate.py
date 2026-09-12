@@ -16,11 +16,18 @@ expected = {
     "tauri-plugins",
     "tauri-testing",
     "tauri-release",
+    "tauri-mobile",
 }
+EXPECTED_SKILL_COUNT = 9
 actual = {p.name for p in skills.iterdir() if p.is_dir()} if skills.exists() else set()
 missing = expected - actual
+unexpected = actual - expected
 if missing:
     errors.append(f"missing required skills: {', '.join(sorted(missing))}")
+if unexpected:
+    errors.append(f"unexpected skills: {', '.join(sorted(unexpected))}")
+if len(actual) != EXPECTED_SKILL_COUNT:
+    errors.append(f"expected {EXPECTED_SKILL_COUNT} skills, found {len(actual)}")
 
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 FIELD_RE = re.compile(r"^([A-Za-z][A-Za-z0-9_-]*):[ \t]*(.*)$")
