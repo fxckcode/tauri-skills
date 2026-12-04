@@ -11,6 +11,7 @@ Use these Tauri 2 pages as the primary source. The `/es/` navigation is useful f
 - [Frontend independent](https://v2.tauri.app/start/frontend/)
 - [Migrate from Tauri 1](https://v2.tauri.app/start/migrate/from-tauri-1/)
 - [CLI reference](https://v2.tauri.app/reference/cli/)
+- [Environment variables](https://v2.tauri.app/reference/environment-variables/)
 
 ## Concepts
 
@@ -58,7 +59,13 @@ Use these Tauri 2 pages as the primary source. The `/es/` navigation is useful f
 ## Distribute
 
 - [Distribution overview](https://v2.tauri.app/distribute/)
+- [Windows code signing](https://v2.tauri.app/distribute/sign/windows/)
+- [Flatpak](https://v2.tauri.app/distribute/flatpak/)
 - [Updater plugin](https://v2.tauri.app/plugin/updater/)
 - [Configuration files](https://v2.tauri.app/develop/configuration-files/)
 - [Icons and bundle assets](https://v2.tauri.app/develop/icons/)
 - [Resources and sidecars](https://v2.tauri.app/develop/resources/)
+
+## Releases
+
+- [Tauri 2.12 release blog](https://v2.tauri.app/blog/tauri-2.12/)

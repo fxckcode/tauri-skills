@@ -11,7 +11,7 @@ Use the official [security model](https://v2.tauri.app/security/) as the source 
 
 1. Inventory frontend origins, windows/webviews, commands, plugins, remote content, lifecycle transitions, and data crossing IPC.
 2. Define capabilities per window or webview in `src-tauri/capabilities/`. Grant only required permission identifiers and review merged capabilities because permissions combine across matching windows.
-3. Add [scopes](https://v2.tauri.app/security/scope/) that constrain resources where supported; enforce validation in Rust as defense in depth. Review [asset protocol](https://v2.tauri.app/security/asset-protocol/) scopes and prevent path traversal or unintended exposure.
+3. Add [scopes](https://v2.tauri.app/security/scope/) that constrain resources where supported; enforce validation in Rust as defense in depth. Review [asset protocol](https://v2.tauri.app/security/asset-protocol/) scopes and prevent path traversal or unintended exposure. On Linux (Tauri 2.13+), when `assetProtocol.enable` is active, `asset://` audio/video playback uses a GStreamer plugin that reads files directly and is **not restricted by `assetProtocol.scope`**.
 4. Configure restrictive [CSP](https://v2.tauri.app/security/csp/) and [HTTP headers](https://v2.tauri.app/security/http-headers/) appropriate to the frontend. Avoid wildcard sources and do not weaken headers to fix unexplained failures.
 5. Model [lifecycle threats](https://v2.tauri.app/security/lifecycle/): startup, navigation, window creation, suspend/resume, update/relaunch, crash recovery, and shutdown can change authority or expose stale state.
 6. Review [runtime authority](https://v2.tauri.app/security/runtime-authority/) and the [ecosystem](https://v2.tauri.app/security/ecosystem/): audit plugins, dependencies, release/update paths, signing, and provenance as part of the threat model.
@@ -22,5 +22,7 @@ Use the official [security model](https://v2.tauri.app/security/) as the source 
 
 - Never ship private keys, tokens, or secrets in frontend code or updater artifacts.
 - Use [capabilities](https://v2.tauri.app/security/capabilities/) and [permissions](https://v2.tauri.app/security/permissions/) together; neither replaces validation.
+- Use `WebviewWindowBuilder::on_permission_request` (Tauri 2.12+) to explicitly allow or deny WebView permission requests (geolocation, notifications, etc.).
+- On macOS/iOS (Tauri 2.13.0+), migrate deprecated `dataStoreIdentifier`, `fetchDataStoreIdentifiers`, and `removeDataStore` APIs to `profileIdentifier`, `fetchProfileIdentifiers`, and `removeProfile`.
 - Treat third-party plugins as privileged Rust code and audit their permissions and source.
 - Do not grant filesystem, process, shell, or remote authority merely to make a prototype work.
