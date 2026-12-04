@@ -15,7 +15,7 @@ This skill is scoped to Tauri 2. Verify version-sensitive fields and commands ag
 4. For an existing frontend, follow [Frontend independent](https://v2.tauri.app/start/frontend/) and make the build command, dev URL, `frontendDist`, and host settings explicit. Do not replace the existing package manager or lockfile.
 5. Treat the CLI as the project lifecycle entry point: use installed `tauri dev`, `tauri build`, `tauri android`, and `tauri ios` help to confirm current flags; run dependency install, development, check, and production build commands and report the first actionable failure.
 6. For Tauri 1 migrations, inspect the [migration guide](https://v2.tauri.app/start/migrate/from-tauri-1/), capabilities, permissions, config schema, plugin versions, and API imports. Never copy Tauri 1 configuration blindly.
-7. Verify Rust, the Tauri CLI, the frontend runtime, WebView dependencies, and desktop/mobile platform prerequisites using the official [prerequisites](https://v2.tauri.app/start/prerequisites/) page. Mobile requires platform-specific Android or Apple toolchains.
+7. Verify Rust, the Tauri CLI, the frontend runtime, WebView dependencies, and desktop/mobile platform prerequisites against the installed Tauri version and the official [prerequisites](https://v2.tauri.app/start/prerequisites/) page. Account for the MSRV policy (`stable - 3`, Rust 1.92 in Tauri 2.13.0) and note that Tauri 2.12+ dropped official Windows 7 support. Mobile requires platform-specific Android or Apple toolchains.
 
 ## Safe defaults
 
